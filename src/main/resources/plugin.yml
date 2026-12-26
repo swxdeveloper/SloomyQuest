@@ -1,0 +1,25 @@
+name: SloomyQuest
+version: '${project.version}'
+main: ru.sloomy.quest.SloomyQuest
+api-version: '1.21'
+authors: [Sloomy]
+description: Individual player quests with SloomyFarm currency
+softdepend: [PlaceholderAPI]
+
+commands:
+  quest:
+    description: Открыть меню квестов
+    aliases: [quests]
+    usage: /quest [shop]
+  questadmin:
+    description: Админ-команды плагина
+    permission: sloomyquest.admin
+    usage: /questadmin <give|reset|reload>
+
+permissions:
+  sloomyquest.admin:
+    description: Доступ к админ-командам
+    default: op
+  sloomyquest.use:
+    description: Использование меню квестов
+    default: true

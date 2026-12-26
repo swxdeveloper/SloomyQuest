@@ -1,0 +1,258 @@
+# ============================================
+#          SloomyQuest - Конфиг
+# ============================================
+
+# Префикс в сообщениях
+prefix: "&8[&6SloomyQuest&8] &r"
+
+# Время обновления квестов в часах (по умолчанию 12)
+refresh-hours: 12
+
+# Сколько квестов у каждого игрока
+quest-count: 4
+
+# Использовать альянсы (общий прогресс внутри альянса)
+alliances-enabled: false
+
+# PlaceholderAPI (если установлен)
+placeholderapi: true
+
+# ============================================
+#                 Сообщения
+# ============================================
+messages:
+  no-permission: "&cНедостаточно прав."
+  player-only: "&cТолько для игроков."
+  quest-completed: "&aКвест выполнен! &7Награда: &e{reward} SloomyFarm"
+  quest-progress: "&7Прогресс квеста &f{quest}&7: &e{current}/{target}"
+  currency-received: "&aПолучено &e{amount} &aSloomyFarm. Баланс: &e{balance}"
+  currency-given: "&aВыдано &e{amount} &aSloomyFarm игроку &f{player}"
+  currency-received-admin: "&aАдминистратор выдал вам &e{amount} &aSloomyFarm"
+  not-enough-currency: "&cНедостаточно SloomyFarm. Нужно: &e{price}&c, у вас: &e{balance}"
+  shop-bought: "&aКуплено: &f{item} &7x{amount} &aза &e{price} &aSloomyFarm"
+  quests-refreshed: "&aВаши квесты обновлены!"
+  config-reloaded: "&aКонфиг перезагружен."
+  player-not-found: "&cИгрок не найден."
+  invalid-amount: "&cНеверное количество."
+  usage-give: "&cИспользование: /questadmin give <игрок> <количество>"
+  usage-admin: "&cИспользование: /questadmin <give|reset|reload>"
+
+# ============================================
+#              Меню квестов
+# ============================================
+quest-menu:
+  title: "&8Ваши квесты"
+  size: 27
+  timer-slot: 4
+  timer-material: CLOCK
+  timer-name: "&eДо обновления"
+  quest-slots: [10, 12, 14, 16]
+  completed-material: LIME_DYE
+  completed-name: "&aВыполнено"
+  filler-enabled: true
+  filler-material: GRAY_STAINED_GLASS_PANE
+  filler-name: " "
+
+# ============================================
+#              Меню магазина
+# ============================================
+shop-menu:
+  title: "&8Магазин SloomyFarm"
+  size: 27
+  filler-enabled: true
+  filler-material: GRAY_STAINED_GLASS_PANE
+  filler-name: " "
+  balance-slot: 4
+  balance-material: GOLD_INGOT
+  balance-name: "&eВаш баланс: &f{balance} SloomyFarm"
+
+# ============================================
+#           Возможные квесты
+# ============================================
+# type: KILL_MOB | BREAK_BLOCK | COLLECT_ITEM | KILL_PLAYER
+# target: имя моба / материал / (для KILL_PLAYER не нужно)
+# amount: сколько нужно
+# reward: награда в SloomyFarm
+# icon: материал иконки
+
+quests:
+  - type: KILL_MOB
+    target: ZOMBIE
+    amount: 30
+    reward: 50
+    icon: DIAMOND_SWORD
+    name: "&cОхотник на зомби"
+    description: "&7Убей 30 зомби"
+
+  - type: KILL_MOB
+    target: SKELETON
+    amount: 25
+    reward: 45
+    icon: BOW
+    name: "&cСтрелок"
+    description: "&7Убей 25 скелетов"
+
+  - type: KILL_MOB
+    target: CREEPER
+    amount: 15
+    reward: 60
+    icon: GUNPOWDER
+    name: "&cПодрывник"
+    description: "&7Убей 15 криперов"
+
+  - type: KILL_MOB
+    target: ENDERMAN
+    amount: 10
+    reward: 80
+    icon: ENDER_PEARL
+    name: "&5Охотник на эндерменов"
+    description: "&7Убей 10 эндерменов"
+
+  - type: KILL_MOB
+    target: SPIDER
+    amount: 20
+    reward: 35
+    icon: SPIDER_EYE
+    name: "&8Паучий убийца"
+    description: "&7Убей 20 пауков"
+
+  - type: BREAK_BLOCK
+    target: DIAMOND_ORE
+    amount: 16
+    reward: 100
+    icon: DIAMOND_PICKAXE
+    name: "&bАлмазный рудокоп"
+    description: "&7Добудь 16 алмазной руды"
+
+  - type: BREAK_BLOCK
+    target: IRON_ORE
+    amount: 64
+    reward: 40
+    icon: IRON_PICKAXE
+    name: "&7Железный рудокоп"
+    description: "&7Добудь 64 железной руды"
+
+  - type: BREAK_BLOCK
+    target: COAL_ORE
+    amount: 128
+    reward: 30
+    icon: STONE_PICKAXE
+    name: "&8Угольный магнат"
+    description: "&7Добудь 128 угольной руды"
+
+  - type: BREAK_BLOCK
+    target: STONE
+    amount: 500
+    reward: 25
+    icon: COBBLESTONE
+    name: "&7Каменолом"
+    description: "&7Сломай 500 камня"
+
+  - type: BREAK_BLOCK
+    target: DEEPSLATE_DIAMOND_ORE
+    amount: 8
+    reward: 120
+    icon: NETHERITE_PICKAXE
+    name: "&bГлубинный рудокоп"
+    description: "&7Добудь 8 глубинной алмазной руды"
+
+  - type: COLLECT_ITEM
+    target: WHEAT
+    amount: 64
+    reward: 35
+    icon: WHEAT
+    name: "&eФермер"
+    description: "&7Собери 64 пшеницы"
+
+  - type: COLLECT_ITEM
+    target: OAK_LOG
+    amount: 64
+    reward: 30
+    icon: OAK_LOG
+    name: "&2Дровосек"
+    description: "&7Собери 64 дубовых бревна"
+
+  - type: COLLECT_ITEM
+    target: COD
+    amount: 32
+    reward: 40
+    icon: FISHING_ROD
+    name: "&9Рыбак"
+    description: "&7Поймай 32 трески"
+
+  - type: COLLECT_ITEM
+    target: BREAD
+    amount: 32
+    reward: 25
+    icon: BREAD
+    name: "&6Пекарь"
+    description: "&7Собери 32 хлеба"
+
+  - type: KILL_PLAYER
+    amount: 3
+    reward: 150
+    icon: PLAYER_HEAD
+    name: "&4PvP-чемпион"
+    description: "&7Убей 3 игроков"
+
+# ============================================
+#              Товары магазина
+# ============================================
+shop:
+  - slot: 10
+    material: DIAMOND
+    amount: 1
+    price: 100
+    name: "&bАлмаз"
+    lore:
+      - "&7Цена: &e100 SloomyFarm"
+
+  - slot: 11
+    material: EMERALD
+    amount: 4
+    price: 80
+    name: "&aИзумруды"
+    lore:
+      - "&7x4"
+      - "&7Цена: &e80 SloomyFarm"
+
+  - slot: 12
+    material: GOLDEN_APPLE
+    amount: 1
+    price: 50
+    name: "&6Золотое яблоко"
+    lore:
+      - "&7Цена: &e50 SloomyFarm"
+
+  - slot: 13
+    material: ENCHANTED_GOLDEN_APPLE
+    amount: 1
+    price: 300
+    name: "&dЗачарованное золотое яблоко"
+    lore:
+      - "&7Цена: &e300 SloomyFarm"
+
+  - slot: 14
+    material: NETHERITE_INGOT
+    amount: 1
+    price: 250
+    name: "&8Незеритовый слиток"
+    lore:
+      - "&7Цена: &e250 SloomyFarm"
+
+  - slot: 15
+    material: EXPERIENCE_BOTTLE
+    amount: 16
+    price: 60
+    name: "&aПузырьки опыта"
+    lore:
+      - "&7x16"
+      - "&7Цена: &e60 SloomyFarm"
+
+  - slot: 16
+    material: TOTEM_OF_UNDYING
+    amount: 1
+    price: 400
+    name: "&eТотем бессмертия"
+    lore:
+      - "&7Цена: &e400 SloomyFarm"
